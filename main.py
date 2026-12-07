@@ -91,4 +91,29 @@ def parse_args():
         default="https://www.tiktok.com/api/report/",
         help="Target API endpoint URL",
     )
-    parser.add_argument("--reason",
+    parser.add_argument("--reason", type=int, default=90013, help="Reason code for the request (default: 90013)")
+    return parser.parse_args()
+
+
+def main():
+    clear_screen()
+    print(BANNER)
+    args = parse_args()
+
+    proxies = load_proxies(args.proxies)
+    proxy_cycle = itertools.cycle(proxies) if proxies else None
+
+    for i in range(args.count):
+        current_proxy = next(proxy_cycle) if proxy_cycle else None
+        send_request(
+            endpoint=args.endpoint,
+            target_id=args.username,
+            reason=args.reason,
+            proxy_url=current_proxy,
+        )
+        if i < args.count - 1 and args.delay > 0:
+            time.sleep(args.delay)
+
+
+if __name__ == "__main__":
+    main()
