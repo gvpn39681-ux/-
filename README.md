@@ -1,14 +1,5 @@
-# Request Dispatcher & Proxy Rotator
-
-أداة سطر أوامر (CLI) مكتوبة بلغة Python لإرسال طلبات HTTP مع دعم تدوير البروكسيات (HTTP/SOCKS) والتحكم في الفاصل الزمني.
-
-## 👨‍💻 معلومات المطور (Developer Info)
-- **المطور:** ahmadali
-- **حساب GitHub:** [ahmadinejad](https://github.com/ahmadinejad)
-- **الإصدار:** 1.1.0
-
-## ⚙️ التثبيت (Installation)
-```bash
-git clone [https://github.com/ahmadinejad/request-dispatcher.git](https://github.com/ahmadinejad/request-dispatcher.git)
-cd request-dispatcher
-pip install -r requirements.txt
+git clone https://github.com/gvpn39681-ux.git
+cd YOUR_REPO
+python3 -m pip install -r requirements.txt
+export OCR_SPACE_API_KEY="your_api_key_here"
+python3 zefoy_inspector.py
